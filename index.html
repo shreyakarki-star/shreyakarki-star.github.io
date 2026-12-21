@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shreya Karki — US Skincare, K-Beauty & Lifestyle UGC Creator</title>
+  <meta name="description" content="Shreya Karki — US-based K-Beauty, real-skin skincare, everyday makeup & mom lifestyle UGC creator. High-retention daylight demos and paid-social ad creative." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F4;
+      --surface: #FFFFFF;
+      --ink: #231B18;
+      --muted: #6C5D57;
+      --accent: #B86B58;
+      --accent-soft: #F3E5E0;
+      --border: #E9DFD9;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(35, 27, 24, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header {
+      padding: 48px 0 36px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+    .subtitle {
+      max-width: 640px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: #3A2E29; }
+    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .socials { font-size: 0.9rem; color: var(--muted); }
+    .socials a { color: var(--ink); text-decoration: none; font-weight: 600; margin: 0 8px; }
+    .socials a:hover { color: var(--accent); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 12px 0 42px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .metric-val {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .metric-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    section { margin-bottom: 52px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #1B1513;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FAF7F4;
+      padding: 20px;
+      text-align: center;
+    }
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .placeholder-box { max-width: 220px; }
+    .placeholder-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .video-meta { padding: 16px; flex: 1; }
+    .video-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .cat-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .badge {
+      font-size: 0.72rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: var(--muted);
+    }
+    .video-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .video-brand { font-size: 0.86rem; color: var(--muted); }
+
+    .brands-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .brand-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .service-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .service-card p { font-size: 0.9rem; color: var(--muted); }
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      align-items: center;
+    }
+    .about-list { list-style: none; display: grid; gap: 8px; font-size: 0.92rem; }
+    .about-list li strong { color: var(--ink); }
+
+    footer {
+      text-align: center;
+      padding: 36px 20px 52px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 1. HERO -->
+    <header>
+      <span class="pill">US-Based · K-Beauty, Skincare & Lifestyle UGC</span>
+      <h1>Shreya Karki</h1>
+      <p class="subtitle">
+        High-retention daylight skincare demos, South Asian shade-accuracy tests, and relatable mom-lifestyle UGC built to convert on Meta & TikTok paid social.
+      </p>
+      <div class="cta-row">
+        <a id="emailBtn" class="btn btn-primary" href="mailto:shreyakarki75@gmail.com?subject=UGC%20%2F%20Brand%20Partnership%20Inquiry%20%E2%80%94%20Shreya%20Karki">
+          Email for Rates & Concepts
+        </a>
+        <button id="copyBtn" class="btn btn-outline" type="button">Copy Email</button>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/shreya_krki" target="_blank" rel="noopener">Instagram @shreya_krki</a> ·
+        <a href="https://www.tiktok.com/@shree_k8" target="_blank" rel="noopener">TikTok @shree_k8</a> ·
+        <span>Rochester, MN (Remote US)</span>
+      </div>
+    </header>
+
+    <!-- 2. PROOF & METRICS -->
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-val">1.6K+</div>
+        <div class="metric-lbl">TikTok Community</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">26.5K+</div>
+        <div class="metric-lbl">TikTok Likes</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">183</div>
+        <div class="metric-lbl">TikTok Shop Showcase Picks</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">5–7 Days</div>
+        <div class="metric-lbl">Standard UGC Turnaround</div>
+      </div>
+    </div>
+
+    <!-- 3. UGC VIDEO SHOWCASE (SHEET-DRIVEN) -->
+    <section id="portfolio">
+      <div class="section-head">
+        <h2>Selected UGC & Product Demos</h2>
+        <div class="filters" id="filterBar">
+          <button class="filter-btn active" data-cat="All">All</button>
+          <button class="filter-btn" data-cat="Skincare">Skincare</button>
+          <button class="filter-btn" data-cat="K-Beauty">K-Beauty</button>
+          <button class="filter-btn" data-cat="Makeup">Makeup</button>
+          <button class="filter-btn" data-cat="Mom & Baby">Mom & Baby</button>
+        </div>
+      </div>
+      <div class="video-grid" id="videoGrid"></div>
+    </section>
+
+    <!-- 4. FEATURED PRODUCTS & BRANDS -->
+    <section>
+      <div class="section-head"><h2>Brands & Products Featured</h2></div>
+      <div class="brands-strip">
+        <span class="brand-chip">COSRX</span>
+        <span class="brand-chip">CeraVe</span>
+        <span class="brand-chip">Armani Beauty</span>
+        <span class="brand-chip">Saie</span>
+        <span class="brand-chip">M·A·C Cosmetics</span>
+        <span class="brand-chip">e.l.f. Cosmetics</span>
+        <span class="brand-chip">Momcozy</span>
+        <span class="brand-chip">ISOI</span>
+        <span class="brand-chip">Pyderin PDRN</span>
+        <span class="brand-chip">Muzigae Mansion</span>
+      </div>
+    </section>
+
+    <!-- 5. SERVICES MENU (NO PUBLIC LOWBALL RATES) -->
+    <section>
+      <div class="section-head"><h2>Services & Deliverables</h2></div>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Paid UGC Video Packages</h3>
+          <p>Single 15–35s vertical 9:16 videos or 3-video direct-response bundles with multiple 3-second hook variations.</p>
+        </div>
+        <div class="service-card">
+          <h3>Whitelisting & Paid Usage</h3>
+          <p>30/60/90-day paid social licensing, Meta Partnership Ads, and TikTok Spark Ads filmed with commercial-safe audio.</p>
+        </div>
+        <div class="service-card">
+          <h3>Organic Reels & TikToks</h3>
+          <p>Authentic skincare routines, daylight shade-match wear-tests, and festive GRWM integrations with full FTC compliance.</p>
+        </div>
+        <div class="service-card">
+          <h3>Add-Ons</h3>
+          <p>Raw footage licensing, extra hook cuts, 48-hour rush turnaround, and monthly 3-video retainer packs. Rates on request.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ABOUT & AUDIENCE FIT -->
+    <section>
+      <div class="about-card">
+        <div>
+          <h2>Why Brands Work With Shreya</h2>
+          <p style="color:var(--muted); margin-top:8px;">
+            Real-skin lighting, zero heavy filters, and warm conversational delivery that stops the scroll for K-beauty buyers, South Asian beauty shoppers, and busy US moms.
+          </p>
+        </div>
+        <ul class="about-list">
+          <li><strong>Location:</strong> Rochester, MN (US shipping ready)</li>
+          <li><strong>Core Lanes:</strong> Glass-skin skincare, K-beauty, everyday makeup, mom/baby</li>
+          <li><strong>Deliverable Specs:</strong> 9:16 1080p vertical, crisp voiceover/ASMR, clean captions</li>
+          <li><strong>Direct Inquiries:</strong> <span id="aboutEmail">shreyakarki75@gmail.com</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <p style="margin-bottom:10px; font-weight:600; color:var(--ink);">Ready to test fresh daylight creative this month?</p>
+      <a class="btn btn-primary" href="mailto:shreyakarki75@gmail.com?subject=UGC%20Brief%20%E2%80%94%20Shreya%20Karki">Request Custom Rate Sheet</a>
+      <p style="margin-top:20px;">© <span id="yr"></span> Shreya Karki · US Creator & UGC Partner</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">Email copied to clipboard</div>
+
+  <script>
+    /**
+     * ========================================================================
+     * ZERO-CODE PHONE UPDATES VIA GOOGLE SHEETS
+     * 1. In Google Sheets, open Portfolio_CMS tab -> File -> Share -> Publish to web
+     * 2. Choose "Portfolio_CMS" and format "Comma-separated values (.csv)"
+     * 3. Paste the published CSV URL below. Shreya can now add/edit videos from
+     *    Google Sheets on her iPhone without touching GitHub ever again.
+     * ========================================================================
+     */
+    const BUSINESS_EMAIL = 'shreyakarki75@gmail.com'; // Update to hello@shreyakarki.com when live
+    const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQlOjOj7lMMWZPwmJNUYMfWRL8D7bTAPND8k4zFNspH08pXzmMYn5U6d_h0g1z9ybl8BjpWLgH65pmH/pub?gid=8&single=true&output=csv';
+
+    const FALLBACK_VIDEOS = [
+      { category: 'Skincare', title: '2-Step Winter Glass-Skin Barrier Routine', brand: 'COSRX + CeraVe', hook_note: 'Problem/Solution · Natural Daylight', video_url: '', metrics_badge: 'Spec UGC' },
+      { category: 'K-Beauty', title: '20,000ppm Salmon PDRN Texture & Absorption Check', brand: 'Pyderin / ISOI', hook_note: 'Ingredient Demo · Close-Up Swatch', video_url: '', metrics_badge: 'Spec UGC' },
+      { category: 'Makeup', title: 'No-Filter Daylight Blush & Foundation Blend', brand: 'Armani + Saie', hook_note: 'Shade Accuracy · South Asian Skin', video_url: '', metrics_badge: 'Spec UGC' },
+      { category: 'Makeup', title: 'All-Day Lip Combo (3 Hook Variations)', brand: 'MAC + e.l.f.', hook_note: 'Direct-Response · 3-Sec Hooks', video_url: '', metrics_badge: 'Spec UGC' },
+      { category: 'Mom & Baby', title: '45 Minutes Back Every Evening: Bottle Washer Demo', brand: 'Momcozy', hook_note: 'Problem/Solution · Mom Lifestyle', video_url: '', metrics_badge: 'Spec UGC' },
+      { category: 'Skincare', title: 'Festive Saree GRWM with 3 Hero Beauty Picks', brand: 'Multi-Brand', hook_note: 'Organic Storytelling · Commercial-Safe Audio', video_url: '', metrics_badge: 'Spec UGC' },
+    ];
+
+    let allVideos = [...FALLBACK_VIDEOS];
+
+    function toEmbedUrl(url) {
+      if (!url) return '';
+      const clean = url.trim();
+      let m = clean.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]+)/) ||
+              clean.match(/youtu\.be\/([a-zA-Z0-9_-]+)/) ||
+              clean.match(/youtube\.com\/watch\?v=([a-zA-Z0-9_-]+)/);
+      if (m) return `https://www.youtube.com/embed/${m[1]}?rel=0&modestbranding=1`;
+      m = clean.match(/vimeo\.com\/(\d+)/);
+      if (m) return `https://player.vimeo.com/video/${m[1]}`;
+      return '';
+    }
+
+    function parseCSV(text) {
+      const lines = text.trim().split(/\r?\n/);
+      if (lines.length < 2) return [];
+      const headers = lines[0].split(',').map((h) => h.replace(/^"|"$/g, '').trim());
+      return lines.slice(1).map((line) => {
+        const cols = line.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g) || [];
+        const obj = {};
+        headers.forEach((h, i) => {
+          obj[h] = (cols[i] || '').replace(/^"|"$/g, '').trim();
+        });
+        return obj;
+      }).filter((r) => String(r.active).toUpperCase() === 'TRUE');
+    }
+
+    function renderGrid(category = 'All') {
+      const grid = document.getElementById('videoGrid');
+      const items = category === 'All'
+        ? allVideos
+        : allVideos.filter((v) => v.category.toLowerCase() === category.toLowerCase());
+
+      grid.innerHTML = items.map((v) => {
+        const embed = toEmbedUrl(v.video_url);
+        const media = embed
+          ? `<iframe src="${embed}" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
+          : `<div class="placeholder-box">
+               <span class="placeholder-tag">9:16 Vertical Slot</span>
+               <p style="font-size:0.9rem; opacity:0.85;">Paste Unlisted YouTube Shorts or Vimeo URL in <strong>Portfolio_CMS</strong></p>
+             </div>`;
+        return `
+          <article class="video-card">
+            <div class="video-frame">${media}</div>
+            <div class="video-meta">
+              <div class="video-top">
+                <span class="cat-tag">${v.category}</span>
+                <span class="badge">${v.metrics_badge || 'UGC'}</span>
+              </div>
+              <div class="video-title">${v.title}</div>
+              <div class="video-brand">${v.brand} · ${v.hook_note || ''}</div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    async function init() {
+      document.getElementById('yr').textContent = new Date().getFullYear();
+      document.getElementById('aboutEmail').textContent = BUSINESS_EMAIL;
+      document.getElementById('emailBtn').href = `mailto:${BUSINESS_EMAIL}?subject=UGC%20%2F%20Brand%20Partnership%20Inquiry%20%E2%80%94%20Shreya%20Karki`;
+
+      document.getElementById('copyBtn').addEventListener('click', () => {
+        navigator.clipboard.writeText(BUSINESS_EMAIL);
+        const t = document.getElementById('toast');
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 1800);
+      });
+
+      document.getElementById('filterBar').addEventListener('click', (e) => {
+        if (!e.target.matches('.filter-btn')) return;
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        e.target.classList.add('active');
+        renderGrid(e.target.dataset.cat);
+      });
+
+      if (SHEET_CSV_URL) {
+        try {
+          const res = await fetch(SHEET_CSV_URL);
+          const parsed = parseCSV(await res.text());
+          if (parsed.length) allVideos = parsed;
+        } catch (err) {
+          console.warn('Sheet fetch failed, using fallback cards:', err);
+        }
+      }
+      renderGrid('All');
+    }
+
+    init();
+  </script>
+</body>
+</html>
