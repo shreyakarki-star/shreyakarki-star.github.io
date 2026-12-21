@@ -437,15 +437,41 @@
       if (m) return `https://www.youtube.com/embed/${m[1]}?rel=0&modestbranding=1`;
       m = clean.match(/vimeo\.com\/(\d+)/);
       if (m) return `https://player.vimeo.com/video/${m[1]}`;
+      m = clean.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/) ||
+          clean.match(/tiktok\.com\/t\/.*?video\/(\d+)/);
+      if (m) return `https://www.tiktok.com/embed/v2/${m[1]}`;
+      m = clean.match(/instagram\.com\/(?:reels?|p)\/([a-zA-Z0-9_-]+)/);
+      if (m) return `https://www.instagram.com/reel/${m[1]}/embed/`;
+      m = clean.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
       return '';
+    }
+
+    function splitCSVLine(line) {
+      const cols = [];
+      let cur = '', inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+          cols.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      cols.push(cur.trim());
+      return cols;
     }
 
     function parseCSV(text) {
       const lines = text.trim().split(/\r?\n/);
       if (lines.length < 2) return [];
-      const headers = lines[0].split(',').map((h) => h.replace(/^"|"$/g, '').trim());
+      const headers = splitCSVLine(lines[0]).map((h) => h.replace(/^"|"$/g, '').trim());
       return lines.slice(1).map((line) => {
-        const cols = line.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g) || [];
+        const cols = splitCSVLine(line);
         const obj = {};
         headers.forEach((h, i) => {
           obj[h] = (cols[i] || '').replace(/^"|"$/g, '').trim();
@@ -461,13 +487,23 @@
         : allVideos.filter((v) => v.category.toLowerCase() === category.toLowerCase());
 
       grid.innerHTML = items.map((v) => {
-        const embed = toEmbedUrl(v.video_url);
-        const media = embed
-          ? `<iframe src="${embed}" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
-          : `<div class="placeholder-box">
-               <span class="placeholder-tag">9:16 Vertical Slot</span>
-               <p style="font-size:0.9rem; opacity:0.85;">Paste Unlisted YouTube Shorts or Vimeo URL in <strong>Portfolio_CMS</strong></p>
+        const rawUrl = (v.video_url || '').trim();
+        const embed = toEmbedUrl(rawUrl);
+        let media = '';
+        if (embed) {
+          media = `<iframe src="${embed}" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+        } else if (/^https?:\/\//i.test(rawUrl)) {
+          media = `<div class="placeholder-box">
+               <span class="placeholder-tag">Featured Reel / Video</span>
+               <p style="font-size:0.92rem; opacity:0.9; margin-bottom:14px;">${v.brand}</p>
+               <a class="btn btn-primary" href="${rawUrl}" target="_blank" rel="noopener" style="font-size:0.85rem; padding:10px 18px;">Watch Video ↗</a>
              </div>`;
+        } else {
+          media = `<div class="placeholder-box">
+               <span class="placeholder-tag">9:16 Vertical Slot</span>
+               <p style="font-size:0.9rem; opacity:0.85;">Paste YouTube, Instagram, TikTok, or Vimeo link in <strong>Portfolio_CMS</strong></p>
+             </div>`;
+        }
         return `
           <article class="video-card">
             <div class="video-frame">${media}</div>
